@@ -216,7 +216,6 @@ vim.api.nvim_create_autocmd({
 	"DiagnosticChanged",
 	"BufAdd",
 	"BufDelete",
-	"BufModifiedSet",
 	"BufEnter",
 	"DirChanged",
 }, {
