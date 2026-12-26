@@ -40,7 +40,7 @@ create-symlink() {
 set-neovim-config() {
     local src_path destination_path
 
-    src_path="${DOTFILES_DIR}/text-editor-config/nvim"
+    src_path="${DOTFILES_DIR}/text-editor/nvim"
     destination_path="${HOME}/.config/nvim"
 
     create-symlink "$src_path" "$destination_path"

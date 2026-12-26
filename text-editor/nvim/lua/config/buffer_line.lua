@@ -212,6 +212,11 @@ setup_highlights()
 
 local group = vim.api.nvim_create_augroup("MyBufferLine", { clear = true })
 
+vim.api.nvim_create_autocmd("ColorScheme", {
+	group = group,
+	callback = setup_highlights,
+})
+
 vim.api.nvim_create_autocmd({
 	"DiagnosticChanged",
 	"BufAdd",

@@ -30,6 +30,7 @@ return {
 	[1] = "hrsh7th/nvim-cmp",
 	dependencies = {
 		"hrsh7th/cmp-nvim-lsp",
+		"hrsh7th/cmp-buffer",
 	},
 	config = function()
 		local cmp = require("cmp")
@@ -66,9 +67,7 @@ return {
 					vim_item.kind = icons[vim_item.kind] or ""
 					vim_item.menu = ({
 						nvim_lsp = "[LSP]",
-						vsnip = "[Vsnip]",
 						buffer = "[Buffer]",
-						path = "[Path]",
 					})[entry.source.name]
 
 					return vim_item
@@ -77,7 +76,6 @@ return {
 
 			sources = cmp.config.sources({
 				{ name = "nvim_lsp" },
-				{ name = "vsnip" },
 			}, {
 				{ name = "buffer" },
 			}),
@@ -87,9 +85,17 @@ return {
 			},
 		})
 
-		vim.api.nvim_set_hl(0, "Pmenu", { bg = "#2c3043", fg = "#c3ccdc" })
-		vim.api.nvim_set_hl(0, "PmenuSel", { bg = "#3b4261", fg = "NONE" })
-		vim.api.nvim_set_hl(0, "PmenuSbar", { bg = "#2c3043" }) --static part (slide slot) where 'PmenuThumb' moves
-		vim.api.nvim_set_hl(0, "PmenuThumb", { bg = "#454e6b" }) --moving vertical bar (slide)
+		local function set_completion_highlights()
+			vim.api.nvim_set_hl(0, "Pmenu", { bg = "#2c3043", fg = "#c3ccdc" })
+			vim.api.nvim_set_hl(0, "PmenuSel", { bg = "#3b4261", fg = "NONE" })
+			vim.api.nvim_set_hl(0, "PmenuSbar", { bg = "#2c3043" })
+			vim.api.nvim_set_hl(0, "PmenuThumb", { bg = "#454e6b" })
+		end
+
+		set_completion_highlights()
+		vim.api.nvim_create_autocmd("ColorScheme", {
+			group = vim.api.nvim_create_augroup("CompletionHighlights", { clear = true }),
+			callback = set_completion_highlights,
+		})
 	end,
 }

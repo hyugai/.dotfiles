@@ -3,21 +3,16 @@ local signs = require("ui.signs")
 
 local severity = vim.diagnostic.severity
 
--- Diagnostic colors
-vim.api.nvim_set_hl(0, "DiagnosticError", {
-	fg = colors.linter.Error,
-})
+local function set_diagnostic_highlights()
+	for name, color in pairs(colors.linter) do
+		vim.api.nvim_set_hl(0, "Diagnostic" .. name, { fg = color })
+	end
+end
 
-vim.api.nvim_set_hl(0, "DiagnosticWarn", {
-	fg = colors.linter.Warn,
-})
-
-vim.api.nvim_set_hl(0, "DiagnosticInfo", {
-	fg = colors.linter.Info,
-})
-
-vim.api.nvim_set_hl(0, "DiagnosticHint", {
-	fg = colors.linter.Hint,
+set_diagnostic_highlights()
+vim.api.nvim_create_autocmd("ColorScheme", {
+	group = vim.api.nvim_create_augroup("DiagnosticHighlights", { clear = true }),
+	callback = set_diagnostic_highlights,
 })
 
 -- Diagnostics

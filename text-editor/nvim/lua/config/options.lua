@@ -11,8 +11,15 @@ vim.o.mouse = "n" --see :help 'mouse'
 vim.o.termguicolors = true --see :help 'termguicolors'
 vim.o.laststatus = 0 --see :help 'laststatus'
 
--- Relative line's number
-vim.api.nvim_set_hl(0, "CursorLineNr", { fg = "#ff9e64", bold = true })
+local function set_cursor_line_highlight()
+	vim.api.nvim_set_hl(0, "CursorLineNr", { fg = "#ff9e64", bold = true })
+end
+
+set_cursor_line_highlight()
+vim.api.nvim_create_autocmd("ColorScheme", {
+	group = vim.api.nvim_create_augroup("CursorLineHighlight", { clear = true }),
+	callback = set_cursor_line_highlight,
+})
 
 -- File search
 vim.opt.path = {

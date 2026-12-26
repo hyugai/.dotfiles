@@ -1,4 +1,4 @@
-return {
+local servers = {
 	[1] = "mason-org/mason-lspconfig.nvim", --LSPs
 	dependencies = {
 		"neovim/nvim-lspconfig",
@@ -12,17 +12,15 @@ return {
 						package_uninstalled = "✗",
 					},
 				},
-				ensure_installed = {
-					"stylua",
-					"clang-format",
-					"shfmt",
-					"shellcheck",
-				},
 			},
 		},
 	},
 	opts = {
+		automatic_enable = {
+			exclude = { "ruff" }, -- Conform uses the Ruff CLI for Python formatting.
+		},
 		ensure_installed = {
+			"awk_ls",
 			"lua_ls",
 			"clangd",
 			"bashls",
@@ -31,7 +29,25 @@ return {
 			"vtsls",
 			"lemminx",
 			"roslyn_ls",
-			--"ruff",
 		},
 	},
 }
+
+local tools = {
+	"WhoIsSethDaniel/mason-tool-installer.nvim",
+	dependencies = { "mason-org/mason.nvim" },
+	opts = {
+		ensure_installed = {
+			"stylua",
+			"clang-format",
+			"shfmt",
+			"shellcheck",
+			"ruff",
+			"latexindent",
+			"bibtex-tidy",
+			"tree-sitter-cli",
+		},
+	},
+}
+
+return { servers, tools }

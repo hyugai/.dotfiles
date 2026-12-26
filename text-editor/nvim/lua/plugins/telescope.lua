@@ -1,6 +1,11 @@
 return {
 	"nvim-telescope/telescope.nvim",
 	version = "*",
+	config = function()
+		local telescope = require("telescope")
+		telescope.setup({})
+		telescope.load_extension("fzf")
+	end,
 	keys = {
 		{
 			"<leader>ff",

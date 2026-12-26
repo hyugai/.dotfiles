@@ -14,3 +14,9 @@ alias drawio='~/drawio-x86_64-32.6.10.appimage'
 #
 export FCEDIT=e
 . "$HOME/.cargo/env"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/cookies/.local/bin:$PATH"
+export JAVA_HOME=/home/cookies/jdk-25
+export PATH=/bin:/home/cookies/.gemini/antigravity-cli/bin:/home/cookies/.local/bin:/home/cookies/.local/bin:/home/cookies/.local/bin:/home/cookies/.local/bin:/home/cookies/.local/bin:/home/cookies/.cargo/bin:/home/cookies/.local/bin:/usr/local/bin:/usr/bin:/bin:/home/cookies/.dotnet/tools

@@ -7,6 +7,8 @@ return {
 
 	opts = {
 		formatters_by_ft = {
+			awk = { "gawk" },
+
 			lua = { "stylua" },
 
 			c = { "clang_format" },
@@ -36,7 +38,7 @@ return {
 		{
 			"<leader>fm",
 			function()
-				require("conform").format({ async = false, lsp_format = true })
+				require("conform").format({ async = false, lsp_format = "fallback" })
 			end,
 			desc = "Trigger formatter for current file",
 		},

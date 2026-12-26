@@ -30,6 +30,7 @@ vim.lsp.config("pyright", {})
 vim.lsp.config("lemminx", {})
 
 vim.lsp.enable({
+	"awk_ls",
 	"lua_ls",
 	"clangd",
 	"bashls",
